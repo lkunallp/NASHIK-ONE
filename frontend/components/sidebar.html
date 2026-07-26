@@ -1,0 +1,37 @@
+<aside class="sidebar d-flex flex-column" id="app-sidebar">
+  <div class="sidebar-header p-4 border-bottom d-flex align-items-center justify-content-between">
+    <span class="font-bold text-xl text-primary">Menu</span>
+    <button id="sidebar-close" class="btn btn-outline d-block d-lg-none" style="padding: 0.2rem; border: none;">
+      <i class="fas fa-times fs-5"></i>
+    </button>
+  </div>
+  
+  <div class="sidebar-nav p-3 flex-column d-flex gap-2" style="flex: 1;">
+    <a href="/dashboard.html" class="btn btn-outline justify-content-start w-100" style="border: none;">
+      <i class="fas fa-home" style="width: 24px;"></i> Dashboard
+    </a>
+    <a href="/complaints.html" class="btn btn-outline justify-content-start w-100" style="border: none;">
+      <i class="fas fa-list-alt" style="width: 24px;"></i> My Complaints
+    </a>
+    <a href="/new-complaint.html" class="btn btn-primary justify-content-start w-100 mt-2">
+      <i class="fas fa-plus" style="width: 24px;"></i> New Complaint
+    </a>
+    
+    <hr class="my-2 border" style="width: 100%;" />
+    <span class="text-xs text-muted font-bold px-3 uppercase">Settings</span>
+    
+    <a href="/profile.html" class="btn btn-outline justify-content-start w-100" style="border: none;">
+      <i class="fas fa-user" style="width: 24px;"></i> Profile
+    </a>
+    <a href="/settings.html" class="btn btn-outline justify-content-start w-100" style="border: none;">
+      <i class="fas fa-cog" style="width: 24px;"></i> Settings
+    </a>
+  </div>
+  
+  <div class="sidebar-footer p-3 border-top">
+    <a href="/login.html" class="btn btn-outline justify-content-start w-100 text-danger" style="border: none;">
+      <i class="fas fa-sign-out-alt" style="width: 24px;"></i> Logout
+    </a>
+  </div>
+</aside>
+<div class="sidebar-overlay" id="sidebar-overlay"></div>

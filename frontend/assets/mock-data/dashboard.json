@@ -1,0 +1,28 @@
+{
+  "stats": {
+    "totalComplaints": 1245,
+    "resolved": 890,
+    "pending": 355,
+    "avgResolutionTime": "2.4 Days"
+  },
+  "recentActivity": [
+    {
+      "action": "Complaint Resolved",
+      "id": "CMP-2026-003",
+      "time": "2 hours ago"
+    },
+    {
+      "action": "New Complaint Submitted",
+      "id": "CMP-2026-004",
+      "time": "5 hours ago"
+    }
+  ],
+  "chartData": [
+    { "month": "Jan", "complaints": 120 },
+    { "month": "Feb", "complaints": 150 },
+    { "month": "Mar", "complaints": 180 },
+    { "month": "Apr", "complaints": 130 },
+    { "month": "May", "complaints": 160 },
+    { "month": "Jun", "complaints": 190 }
+  ]
+}

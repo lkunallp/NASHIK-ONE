@@ -1,0 +1,18 @@
+{
+  "notifications": [
+    {
+      "id": "n1",
+      "title": "Status Update",
+      "message": "Your complaint CMP-2026-001 is now In Progress.",
+      "read": false,
+      "time": "10 mins ago"
+    },
+    {
+      "id": "n2",
+      "title": "System Alert",
+      "message": "Scheduled maintenance tonight at 2 AM.",
+      "read": true,
+      "time": "1 day ago"
+    }
+  ]
+}

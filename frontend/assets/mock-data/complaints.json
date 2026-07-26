@@ -1,0 +1,31 @@
+{
+  "complaints": [
+    {
+      "id": "CMP-2026-001",
+      "title": "Potholes on Main Street",
+      "category": "Roads",
+      "status": "in_progress",
+      "ward": "Nashik East",
+      "date": "2026-07-20",
+      "description": "Large potholes near the intersection causing traffic jams."
+    },
+    {
+      "id": "CMP-2026-002",
+      "title": "Streetlight Not Working",
+      "category": "Electricity",
+      "status": "pending",
+      "ward": "Nashik West",
+      "date": "2026-07-25",
+      "description": "Streetlights on 5th avenue have been out for 3 days."
+    },
+    {
+      "id": "CMP-2026-003",
+      "title": "Garbage Dump Overflowing",
+      "category": "Sanitation",
+      "status": "resolved",
+      "ward": "Panchavati",
+      "date": "2026-07-15",
+      "description": "Garbage truck has not visited in a week."
+    }
+  ]
+}
