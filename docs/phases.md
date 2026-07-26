@@ -46,6 +46,17 @@
 - **Dependencies**: Phase 0.2
 - **Estimated Complexity**: Low
 
+## Phase 0.4: Project Cleanup & Repository Preparation
+- **Objectives**: Purge legacy Next.js files and establish a pristine GitHub-ready repository.
+- **Deliverables**: `.gitignore`, `README.md`, `LICENSE`, `PROJECT_STRUCTURE.md`, `PROJECT_HEALTH_REPORT.md`.
+- **Checklist**:
+  - [x] Delete `nashik-one/` and all caching/log files.
+  - [x] Ensure decoupled structure (`frontend/`, `backend/`, `docs/`) is perfect.
+  - [x] Generate required root repository documentation.
+- **Exit Criteria**: `git status` shows a clean tree with all legacy files removed.
+- **Dependencies**: Phase 0.3
+- **Estimated Complexity**: Medium
+
 ## Phase 1: Reusable UI Components
 - **Objectives**: Build the static HTML fragments used across the app.
 - **Deliverables**: `navbar.html`, `sidebar.html`, `footer.html`, `modal.html`, `toast.html`, `loader.html`.

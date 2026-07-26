@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v0.1.4] - 2026-07-26
+### Added
+- Project root standardization (`.gitignore`, `README.md`, `LICENSE`, `PROJECT_STRUCTURE.md`, `PROJECT_HEALTH_REPORT.md`).
+- Established base Git repository.
+
+### Removed
+- Permanently deleted the legacy `nashik-one/` Next.js frontend directory to solidify the Vanilla JS architectural mandate.
+- Purged all `.DS_Store` and `*.log` cache files.
+
 ## [v0.1.3] - 2026-07-26
 ### Added
 - Completed Phase 0.3 (Design System Implementation).

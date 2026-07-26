@@ -37,3 +37,13 @@ These rules represent the strict architectural boundaries for the project. **Any
 24. **Follow SOLID principles** where applicable in the backend.
 25. **Never delete files without a clear, documented reason.**
 26. **Never break previous functionality.** Test changes thoroughly.
+
+## Phase Execution Rules (Meta-Rules)
+27. **Read all documentation** before beginning any phase.
+28. **Implement only one phase** at a time per task.
+29. **Test** the phase thoroughly after implementation.
+30. **Update `memory.md`, `phases.md`, and `changelog.md`** accurately after testing.
+31. **Never implement more than one phase** in a single task.
+32. **Never redesign previous work** without explicit user approval.
+33. **Maintain backward compatibility** with previous phases.
+34. **Commit to git** after every completed phase.
