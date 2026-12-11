@@ -1,0 +1,11 @@
+# Nashik One: the frontend is plain HTML/CSS/vanilla JS with no build step,
+# so Netlify publishes the `frontend` folder as-is.
+[build]
+  publish = "frontend"
+  command = ""
+
+# Ported from frontend/vercel.json: long-lived caching for static images.
+[[headers]]
+  for = "/assets/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
