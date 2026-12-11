@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simhastha 2027 Foundation - Nashik One</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap-grid.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="app-wrapper">
+    <div id="sidebar-placeholder"></div>
+    <main class="main-content main-content-with-sidebar">
+      <div id="navbar-placeholder"></div>
+      <div class="page-container fade-in">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+          <div>
+            <h2 class="m-0">Simhastha Kumbh 2027 Foundation</h2>
+            <p class="text-muted text-sm m-0">Pilgrim assistance, medical, transit, and visitor readiness framework</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="location.html" class="btn btn-primary btn-sm"><i class="fas fa-map-marked-alt"></i> Location Map</a>
+            <a href="services.html" class="btn btn-outline btn-sm">&larr; All Services</a>
+          </div>
+        </div>
+        <div class="demo-banner">
+          <span><i class="fas fa-exclamation-triangle"></i> <strong>Provisional Foundation:</strong> Official Simhastha 2027 bathing dates, crowd advisories, and traffic diversions are awaiting official government publication and are not invented here.</span>
+        </div>
+        <div class="card mb-4">
+          <div class="row g-2">
+            <div class="col-md-6"><input type="search" id="simhastha-search" class="form-control" placeholder="Search Simhastha readiness info..." /></div>
+            <div class="col-md-6">
+              <select id="simhastha-category" class="form-control">
+                <option value="all">All Categories</option>
+                <option value="pilgrim_assistance">Pilgrim Assistance</option>
+                <option value="transportation">Transportation</option>
+                <option value="accommodation">Accommodation</option>
+                <option value="medical">Medical Assistance</option>
+                <option value="emergency">Emergency Contacts</option>
+                <option value="locations">Important Locations</option>
+                <option value="facilities">Public Facilities</option>
+                <option value="visitor_info">Essential Visitor Info</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="row g-4" id="simhastha-grid"></div>
+      </div>
+      <div id="footer-placeholder"></div>
+    </main>
+  </div>
+  <div id="toast-placeholder"></div>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js?v=20261210"></script>
+  <script src="assets/js/mock-store.js"></script>
+  <script src="assets/js/app.js?v=20261210"></script>
+  <script src="assets/js/smart-services.js?v=20261210"></script>
+</body>
+</html>

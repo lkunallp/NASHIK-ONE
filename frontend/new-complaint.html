@@ -1,76 +1,124 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>New Complaint - Nashik One</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap-grid.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap-grid.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
   <div class="app-wrapper">
     <div id="sidebar-placeholder"></div>
     <main class="main-content main-content-with-sidebar">
       <div id="navbar-placeholder"></div>
+
       <div class="page-container fade-in">
-        <h2 class="mb-4">Submit New Complaint</h2>
-        
-        <div class="card" style="max-width: 800px;">
-          <form id="new-complaint-form">
-            <div class="row">
-              <div class="col-md-12 mb-3">
-                <label class="form-label">Title</label>
-                <input type="text" class="form-control" required placeholder="Brief title of the issue">
-              </div>
-              
-              <div class="col-md-6 mb-3">
-                <label class="form-label">Category</label>
-                <select class="form-control" required>
-                  <option value="">Select Category...</option>
-                  <option value="roads">Roads</option>
-                  <option value="electricity">Electricity</option>
-                  <option value="sanitation">Sanitation</option>
-                </select>
-              </div>
-              
-              <div class="col-md-6 mb-3">
-                <label class="form-label">Ward</label>
-                <select class="form-control" required>
-                  <option value="">Select Ward...</option>
-                  <option value="east">Nashik East</option>
-                  <option value="west">Nashik West</option>
-                  <option value="panchavati">Panchavati</option>
-                </select>
-              </div>
-              
-              <div class="col-md-12 mb-4">
-                <label class="form-label">Description</label>
-                <textarea class="form-control" rows="4" required placeholder="Detailed description of the problem..."></textarea>
-              </div>
-              
-              <div class="col-md-12 d-flex justify-content-end gap-2">
-                <a href="/complaints.html" class="btn btn-outline">Cancel</a>
-                <button type="button" class="btn btn-outline" style="color: var(--success); border-color: var(--success);" onclick="window.app.showToast('Info', 'Draft saved.', 'success')">Save Draft</button>
-                <button type="submit" class="btn btn-primary">Submit Complaint</button>
-              </div>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+          <div>
+            <h2 class="m-0">Register Civic Complaint / Service Request</h2>
+            <p class="text-muted text-sm m-0">Submit issue details for AI department routing and ward tracking</p>
+          </div>
+          <a href="complaints.html" class="btn btn-outline btn-sm">&larr; My Complaints</a>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <div class="card">
+              <form id="new-complaint-form" novalidate>
+                <div class="form-group">
+                  <label class="form-label" for="complaint-title">Issue Title</label>
+                  <input type="text" id="complaint-title" class="form-control" required placeholder="e.g. Water pipeline leakage near Ramkund Ghat" />
+                </div>
+
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label class="form-label" for="complaint-category">Category</label>
+                      <select id="complaint-category" class="form-control">
+                        <option value="Water Supply">Water Supply</option>
+                        <option value="Roads & Traffic">Roads &amp; Traffic</option>
+                        <option value="Street Lighting">Street Lighting</option>
+                        <option value="Sanitation">Sanitation</option>
+                        <option value="Simhastha 2027">Simhastha 2027 Assistance</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label class="form-label" for="complaint-ward">Nashik Ward / Zone</label>
+                      <select id="complaint-ward" class="form-control">
+                        <option value="Ward 12 - Panchavati">Ward 12 - Panchavati</option>
+                        <option value="Ward 07 - Gangapur">Ward 07 - Gangapur</option>
+                        <option value="Ward 14 - CBS Central">Ward 14 - CBS Central</option>
+                        <option value="Ward 21 - Indira Nagar">Ward 21 - Indira Nagar</option>
+                        <option value="Ward 03 - Nashik Road">Ward 03 - Nashik Road</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="complaint-location">Exact Location / Landmark</label>
+                  <input type="text" id="complaint-location" class="form-control mb-2" required placeholder="Street name, landmark, or nearest junction" />
+                  <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+                    <button type="button" id="complaint-use-location-btn" class="btn btn-outline btn-sm">
+                      <i class="fas fa-location-arrow"></i> Use Current Location
+                    </button>
+                    <button type="button" id="complaint-clear-location-btn" class="btn btn-outline btn-sm" style="display:none;">
+                      Clear Coordinates
+                    </button>
+                    <span id="complaint-coords-status" class="text-xs text-muted">Optional: attach coordinates only if you choose to share your location.</span>
+                  </div>
+                  <input type="hidden" id="complaint-lat" />
+                  <input type="hidden" id="complaint-lng" />
+                  <div id="complaint-map-preview"></div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="complaint-description">Detailed Description</label>
+                  <textarea id="complaint-description" class="form-control" rows="4" required placeholder="Describe the civic issue, urgency, and any safety hazards..."></textarea>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2">
+                  <button type="button" id="ai-analyze-btn" class="btn btn-cyan">
+                    <i class="fas fa-microchip"></i> Preview AI Classification
+                  </button>
+                  <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i> Submit Complaint
+                  </button>
+                </div>
+              </form>
             </div>
-          </form>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="ai-panel" id="ai-preview-output">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="badge badge-info"><i class="fas fa-microchip"></i> AI Grievance Assistant</span>
+                <span class="text-xs text-muted">Advisory Preview</span>
+              </div>
+              <h4 class="mb-2">Automated Triage &amp; Routing</h4>
+              <p class="text-sm text-muted mb-0">
+                Enter your complaint title and description, then click <strong>Preview AI Classification</strong> to inspect severity scoring, recommended NMC department, and suggested next actions.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
+
+      <div id="footer-placeholder"></div>
     </main>
   </div>
+
   <div id="toast-placeholder"></div>
-  <script src="/assets/js/api.js"></script>
-  <script src="/assets/js/app.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('new-complaint-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        window.app.showToast('Success', 'Complaint submitted successfully!', 'success');
-        setTimeout(() => window.location.href = '/complaints.html', 1500);
-      });
-    });
-  </script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js?v=20261210"></script>
+  <script src="assets/js/mock-store.js"></script>
+  <script src="assets/js/app.js?v=20261210"></script>
+  <script src="assets/js/location.js?v=20261210"></script>
+  <script src="assets/js/maps.js?v=20261210"></script>
+  <script src="assets/js/complaints.js?v=20261210"></script>
 </body>
 </html>

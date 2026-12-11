@@ -171,3 +171,148 @@
 - **Exit Criteria**: Platform is publicly accessible and fully functional.
 - **Dependencies**: Phase 10.
 - **Estimated Complexity**: Medium
+
+## Phase 0.5: Bug Fix Sprint – Frontend Foundation Repair
+- **Objectives**: Ensure all pages render correctly with Live Server without CSS or navigation path issues.
+- **Deliverables**: `FRONTEND_FIX_REPORT.md`
+- **Checklist**:
+  - [x] Enforce relative paths for CSS (`assets/css/...`).
+  - [x] Enforce relative paths for JS (`assets/js/...`).
+  - [x] Enforce relative paths for Component fetching.
+  - [x] Fix all navigation links to be relative.
+- **Exit Criteria**: Running `Live Server` from VS Code returns zero "Cannot GET" errors and assets load flawlessly.
+- **Dependencies**: Phase 0.4
+- **Estimated Complexity**: Low
+
+## Phase 1.0: Backend Infrastructure Foundation
+- **Objectives**: Initialize base Node.js/Express.js backend with security, parsers, logging, and environment validation.
+- **Deliverables**: `app.js`, `server.js`, `env.js`, `.env.example`, `BACKEND_ARCHITECTURE.md`, `BACKEND_REPORT.md`.
+- **Checklist**:
+  - [x] Create strict layered folder structure in `/src`.
+  - [x] Install and configure security middleware (Helmet, CORS, Rate Limit, XSS-Clean).
+  - [x] Configure body parsers, compression, and Morgan logger.
+  - [x] Setup global error handling and 404 handler.
+  - [x] Implement `/api/health` route.
+- **Exit Criteria**: `npm start` runs successfully and `/api/health` returns `{"status":"OK"}`.
+- **Dependencies**: Phase 0.5
+- **Estimated Complexity**: Medium
+
+## Phase 2.0: Database Foundation
+- **Objectives**: Establish the Drizzle ORM + Supabase connection layer, schema registry, and BaseRepository.
+- **Deliverables**: `connection.js`, `schema/index.js`, `BaseRepository.js`, `DATABASE_ARCHITECTURE.md`, `DATABASE_REPORT.md`.
+- **Checklist**:
+  - [x] `DatabaseManager` singleton with connect, health, transaction, disconnect.
+  - [x] Full Drizzle schema in JavaScript (all 11 tables, 9 enums).
+  - [x] `BaseRepository` with findById, findAll, create, update, delete, exists, paginate.
+  - [x] `GET /api/health/database` endpoint.
+  - [x] Graceful shutdown on SIGTERM / SIGINT.
+- **Exit Criteria**: Server starts, `/api/health` returns 200, `/api/health/database` responds correctly (disconnected without credentials, connected with real credentials).
+- **Dependencies**: Phase 1.0
+- **Estimated Complexity**: Medium
+
+## Phase 2.5: Core Utilities & Infrastructure
+- **Objectives**: Build the shared backend foundation every future module depends on.
+- **Deliverables**: constants/, utils/, errors/, middleware/, versioned routes/v1/.
+- **Checklist**:
+  - [x] 5 constant files (httpStatus, roles, complaintStatus, departments, messages).
+  - [x] ApiResponse factory with success/created/updated/deleted/paginated/error.
+  - [x] asyncHandler — eliminates try/catch in all future route handlers.
+  - [x] Structured logger with colour dev / plain-text prod output.
+  - [x] Fluent Validator class with throwIfInvalid().
+  - [x] AppError base + 6 typed error subclasses.
+  - [x] Global errorHandler middleware (hides stacks in production).
+  - [x] notFound catch-all middleware.
+  - [x] API versioning — all routes under /api/v1/.
+- **Exit Criteria**: Server starts, /api/v1/health returns 200, /api/v1/health/database responds, 404 returns ApiResponse format.
+- **Dependencies**: Phase 2.0
+- **Estimated Complexity**: Medium
+
+## Phase 3.0: Authentication & Authorization
+- **Objectives**: Build production-ready JWT auth with RBAC, refresh token rotation, and HttpOnly cookies.
+- **Deliverables**: AuthRepository, AuthService, AuthController, AuthMiddleware, AuthValidator, auth routes, credentials schema.
+- **Checklist**:
+  - [x] Register endpoint with validation and ConflictError on duplicate email.
+  - [x] Login with constant-time bcrypt comparison (timing-attack mitigation).
+  - [x] Access token (Bearer, 15m) + Refresh token (HttpOnly cookie, 7d).
+  - [x] Refresh token rotation — old token invalidated on each use.
+  - [x] Reuse detection — mismatched hash invalidates session.
+  - [x] Logout invalidates refresh token server-side.
+  - [x] authenticate() middleware validates Bearer token.
+  - [x] authorize(...roles) middleware enforces RBAC.
+  - [x] verifyRefreshToken() reads HttpOnly cookie.
+  - [x] Auth-specific stricter rate limiter.
+- **Exit Criteria**: All 7 test cases pass. Server starts. Validation, auth errors, and 404 all use ApiResponse format.
+- **Dependencies**: Phase 2.5
+- **Estimated Complexity**: High
+
+
+---
+
+## Frontend Task 01: Complete Frontend Implementation (2026-12-05)
+- [x] Unified CSS architecture (`assets/css/style.css` + `variables.css`)
+- [x] Environment-aware `/api/v1` client (`config.js`, `api.js`) & separated `mock-store.js`
+- [x] Public Smart City landing page (`index.html`) & Services directory (`services.html`)
+- [x] Auth flows (`login.html`, `register.html`, `forgot-password.html`) with role-aware redirects
+- [x] Citizen, Department, and Super-Admin portals + AI Triage UI
+
+
+---
+
+## Task 03: Real Complaint Management Backend (2026-12-06)
+- [x] Non-destructive Drizzle schema & SQL migration (`0002_complaint_management.sql`)
+- [x] Repository, Validator, Service (RBAC + state machine), Controller, and `/api/v1/complaints` routes
+- [x] Frontend `api.js`, `complaints.js`, `dashboard.js`, `department.js`, `admin.js` wired to Live API Mode
+- [x] Automated Express API & RBAC test suite (`tests/complaints.test.js`) passing
+- [ ] Live Supabase PostgreSQL persistence test (blocked: `SUPABASE_URL`/`SUPABASE_KEY` unset in `backend/.env`)
+
+
+---
+
+## Visual Upgrade & Image/Navbar Stabilization (2026-12-10)
+- [x] Optimized local `.webp` photography for Nashik hero & 4 destination cards
+- [x] Dedicated local `.svg` visuals for 6 Smart City service cards
+- [x] Sticky `#142D4E` navbar + `overflow-x: clip` + hero positioning below navbar
+- [x] 9-module Admin Control Centre (`admin.html`, `admin.js`)
+
+
+---
+
+## Task 04: Supabase Database Migration & Live Persistence (2026-12-10)
+- [x] Idempotent `0001_initial_schema.sql` & `schema_migrations` tracking in `migrate.js`
+- [x] `npm run migrate` executed cleanly against Mumbai (`ap-south-1`) Supabase PostgreSQL
+- [x] Live tables, columns, FKs, and indexes verified
+- [x] `tests/live-supabase.e2e.js` passed end-to-end against live Supabase
+
+## Task 05: Department & Admin Backend Implementation (Completed 2026-12-10)
+- [x] Department Module (`/api/v1/departments`: memberships, members, stats, performance, queue, internal notes, assignment history)
+- [x] Admin Module (`/api/v1/admin`: overview, users, role updates, departments CRUD, complaints oversight, activity feed)
+- [x] Frontend `department-dashboard.html` & `admin.html` wired to live APIs with `DemoStore` isolated behind `nashik_demo_mode === '1'`
+- [x] Unit & Live Supabase E2E verification passing
+
+## Task 06: Gemini AI Intelligence Integration (Completed 2026-12-10)
+- [x] `backend/.env.example` & `env.js` updated (`GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_TIMEOUT_MS`) using existing `@google/generative-ai`
+- [x] Additive migration `0003_ai_analysis.sql` applied to live Supabase (`nashik_complaint_ai_analysis`)
+- [x] AI Provider, Validator, Repository, Service, Controller, and `/api/v1/ai` routes implemented with rate limiting & RBAC
+- [x] Non-blocking AI triage integrated into `ComplaintService.createComplaint`
+- [x] Frontend `new-complaint.html`, `complaint-details.html`, `department-dashboard.html`, and `admin.html` connected
+- [x] Unit tests (19/19 PASS), Live Supabase AI E2E (PASS), & Task 06 Live Browser QA (PASS across all 4 pages; Gemini API returned 429 `AI_RATE_LIMITED`, verified fallback persistence)
+
+## Task 07: Notification & Communication System (Completed 2026-12-10)
+- [x] Additive migration `0004_notifications.sql` applied (`nashik_notifications` extensions + `nashik_notification_preferences`)
+- [x] Notification backend module (`NotificationRepository`, `NotificationValidator`, `NotificationService`, `NotificationController`, `EmailProvider`, `/api/v1/notifications`)
+- [x] Complaint & AI lifecycle triggers integrated (non-blocking, deduplicated, critical-alert safety override)
+- [x] Frontend `notifications.html`, `notifications.js`, `app.js` navbar badge, and `dashboard.html` Recent Notifications connected
+- [x] Unit tests (27/27 PASS), Live Supabase E2E (PASS), & Live Browser QA (PASS); Live email delivery BLOCKED (disabled by default)
+
+## Task 08: Smart City Services Platform (Completed 2026-12-10)
+- [x] Additive migration `0005_smart_city_services.sql` applied (10 tables + seeded categories & verified national emergency helplines)
+- [x] Services backend module (`/api/v1/services/*` + `/manage/:module` RBAC)
+- [x] Dedicated frontend pages (`bus-services.html`, `bus-route-details.html`, `hotels.html`, `hotel-details.html`, `parking.html`, `ev-charging.html`, `emergency-services.html`, `simhastha.html`) & updated `services.html` + `admin.html`
+- [x] Unit tests (31/31 PASS), Live Supabase E2E (PASS), & Live Browser QA across all 7 service pages (PASS)
+
+## Task 09: Location Intelligence & Google Maps Integration (Completed 2026-12-10)
+- [x] `GET /api/v1/services/nearby` with Haversine distance & strict coordinate validation (`geo.js`, `ServiceValidator`, `SmartCityService`, `ServiceRepository`)
+- [x] `ComplaintValidator` strict `lat`/`lng` bounds validation (`[-90,90]`, `[-180,180]`)
+- [x] Reusable `location.js`, `maps.js` (graceful fallback), and `nearby-services.js`
+- [x] `location.html`, `nearby-services.html`, and enhancements to `emergency-services.html`, `simhastha.html`, and `new-complaint.html`
+- [x] Unit tests (36/36 PASS), Live Supabase E2E (PASS), & Browser QA (PASS on 4 pages x 4 viewports + `new-complaint.html` desktop)

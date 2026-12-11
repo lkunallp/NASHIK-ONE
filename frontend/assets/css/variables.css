@@ -1,27 +1,33 @@
 /* Light Theme (Default) */
 :root {
-  --primary: #2563EB;
-  --primary-dark: #1D4ED8;
-  --primary-light: #eff6ff;
+  --navy-900: #142D4E;
+  --navy-800: #1B3B66;
+  --primary: #142D4E;
+  --primary-dark: #0E213A;
+  --primary-light: #EAF0F6;
+  --cyan: #087E83;
+  --cyan-light: #E6F4F4;
+  --accent: #D99B36;
+  --accent-light: #FEF6E6;
   
-  --secondary: #0F172A;
+  --secondary: #087E83;
   --secondary-light: #334155;
   
   --success: #16A34A;
   --success-light: #f0fdf4;
   
-  --warning: #F59E0B;
+  --warning: #D99B36;
   --warning-light: #fffbeb;
   
   --danger: #DC2626;
   --danger-light: #fef2f2;
   
-  --background: #F8FAFC;
+  --background: #F6F3ED;
   --surface: #FFFFFF;
-  --border: #e2e8f0;
+  --border: #E2DDD3;
   
-  --text-main: #0F172A;
-  --text-muted: #64748b;
+  --text-main: #263238;
+  --text-muted: #546E7A;
   --text-inverse: #FFFFFF;
 
   --border-radius: 16px;
@@ -35,9 +41,13 @@
 
 /* Dark Theme */
 [data-theme="dark"] {
+  --navy-900: #020617;
+  --navy-800: #0F172A;
   --primary: #3b82f6;
   --primary-dark: #2563EB;
-  --primary-light: #1e3a8a;
+  --primary-light: rgba(59, 130, 246, 0.16);
+  --cyan: #22d3ee;
+  --cyan-light: rgba(34, 211, 238, 0.14);
   
   --secondary: #94a3b8;
   --secondary-light: #cbd5e1;

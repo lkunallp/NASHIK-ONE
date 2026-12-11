@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nearby Services Discovery - Nashik One</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap-grid.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="app-wrapper">
+    <div id="sidebar-placeholder"></div>
+    <main class="main-content main-content-with-sidebar">
+      <div id="navbar-placeholder"></div>
+      <div class="page-container fade-in">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+          <div>
+            <h2 class="m-0">Nearby Services Discovery</h2>
+            <p class="text-muted text-sm m-0">Discover verified civic facilities sorted by Haversine distance</p>
+          </div>
+          <a href="location.html" class="btn btn-outline btn-sm"><i class="fas fa-map"></i> Map View</a>
+        </div>
+
+        <div class="card mb-4">
+          <div class="row g-2 align-items-center mb-3">
+            <div class="col-md-4">
+              <button type="button" id="use-my-location-btn" class="btn btn-primary btn-sm w-100">
+                <i class="fas fa-location-arrow"></i> Use My Location
+              </button>
+            </div>
+            <div class="col-md-4">
+              <select id="manual-location-preset" class="form-control form-control-sm" aria-label="Manual Nashik area selection"></select>
+            </div>
+            <div class="col-md-4 text-xs text-muted" id="location-status-banner">
+              Select a Nashik landmark or click <strong>Use My Location</strong>.
+            </div>
+          </div>
+          <div class="row g-2">
+            <div class="col-md-5"><input type="search" id="nearby-search" class="form-control form-control-sm" placeholder="Search by service name or area..." /></div>
+            <div class="col-md-4">
+              <select id="nearby-category" class="form-control form-control-sm">
+                <option value="all">All Categories</option>
+                <option value="emergency">Emergency Services</option>
+                <option value="hospital">Hospitals</option>
+                <option value="police">Police Stations</option>
+                <option value="fire">Fire Stations</option>
+                <option value="ambulance">Ambulance</option>
+                <option value="bus_stops">Bus Stops</option>
+                <option value="hotels">Hotels</option>
+                <option value="parking">Parking</option>
+                <option value="ev_charging">EV Charging</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <select id="nearby-radius" class="form-control form-control-sm">
+                <option value="5">Within 5 km</option>
+                <option value="15" selected>Within 15 km</option>
+                <option value="30">Within 30 km</option>
+                <option value="50">Within 50 km</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4" id="nearby-results-grid"></div>
+      </div>
+      <div id="footer-placeholder"></div>
+    </main>
+  </div>
+  <div id="toast-placeholder"></div>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js?v=20261210"></script>
+  <script src="assets/js/mock-store.js"></script>
+  <script src="assets/js/app.js?v=20261210"></script>
+  <script src="assets/js/location.js?v=20261210"></script>
+  <script src="assets/js/nearby-services.js?v=20261210"></script>
+</body>
+</html>

@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Settings - Nashik One</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap-grid.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap-grid.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
   <div class="app-wrapper">
@@ -14,34 +14,44 @@
     <main class="main-content main-content-with-sidebar">
       <div id="navbar-placeholder"></div>
       <div class="page-container fade-in">
-        <h2 class="mb-4">Settings</h2>
-        <div class="row g-4">
-          <div class="col-md-6">
-            <div class="card">
-              <h5 class="mb-4">Preferences</h5>
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <span>Email Notifications</span>
-                <input type="checkbox" checked />
-              </div>
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <span>SMS Alerts</span>
-                <input type="checkbox" />
-              </div>
+        <h2 class="mb-4">Portal Settings</h2>
+        <div class="card mb-4" style="max-width:640px;">
+          <h4 class="mb-3">API Connection</h4>
+          <form id="api-settings-form">
+            <div class="form-group">
+              <label class="form-label" for="api-base-input">Backend Base URL (`/api/v1`)</label>
+              <input id="api-base-input" class="form-control" type="url" />
             </div>
-          </div>
-          <div class="col-md-6">
-            <div class="card border-danger">
-              <h5 class="mb-4 text-danger">Danger Zone</h5>
-              <p class="text-sm text-muted">Permanently delete your account and all associated data.</p>
-              <button class="btn btn-outline" style="color: var(--danger); border-color: var(--danger);">Delete Account</button>
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-primary btn-sm">Save API URL</button>
+              <button type="button" id="reset-demo-btn" class="btn btn-outline btn-sm">Reset Demo Data</button>
             </div>
-          </div>
+          </form>
         </div>
       </div>
+      <div id="footer-placeholder"></div>
     </main>
   </div>
   <div id="toast-placeholder"></div>
-  <script src="/assets/js/api.js"></script>
-  <script src="/assets/js/app.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/mock-store.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const input = document.getElementById('api-base-input');
+      input.value = window.NASHIK_CONFIG.API_BASE_URL;
+      document.getElementById('api-settings-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        localStorage.setItem('nashik_api_base', input.value.trim());
+        window.app.showToast('Saved', 'Reloading with updated API base URL.', 'success');
+        setTimeout(() => location.reload(), 600);
+      });
+      document.getElementById('reset-demo-btn').addEventListener('click', () => {
+        window.DemoStore.reset();
+        window.app.showToast('Reset Complete', 'Demonstration store restored to seed data.', 'info');
+      });
+    });
+  </script>
 </body>
 </html>

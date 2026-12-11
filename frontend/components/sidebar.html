@@ -1,36 +1,20 @@
-<aside class="sidebar d-flex flex-column" id="app-sidebar">
-  <div class="sidebar-header p-4 border-bottom d-flex align-items-center justify-content-between">
-    <span class="font-bold text-xl text-primary">Menu</span>
-    <button id="sidebar-close" class="btn btn-outline d-block d-lg-none" style="padding: 0.2rem; border: none;">
-      <i class="fas fa-times fs-5"></i>
+<aside class="sidebar d-flex flex-column" id="app-sidebar" aria-label="Portal Navigation">
+  <div class="p-4 d-flex align-items-center justify-content-between" style="border-bottom: 1px solid rgba(148, 163, 184, 0.16);">
+    <a href="index.html" class="d-flex align-items-center gap-2 text-decoration-none" style="color: #FFFFFF;">
+      <span class="badge badge-primary" style="width: 30px; height: 30px; border-radius: 8px; justify-content: center; background: #2563EB; color: #FFFFFF;">N1</span>
+      <span class="font-bold text-lg">Nashik One</span>
+    </a>
+    <button id="sidebar-close" class="btn btn-outline btn-sm d-lg-none" style="color: #E2E8F0; border-color: rgba(148,163,184,0.3);" aria-label="Close sidebar">
+      <i class="fas fa-times"></i>
     </button>
   </div>
-  
-  <div class="sidebar-nav p-3 flex-column d-flex gap-2" style="flex: 1;">
-    <a href="/dashboard.html" class="btn btn-outline justify-content-start w-100" style="border: none;">
-      <i class="fas fa-home" style="width: 24px;"></i> Dashboard
-    </a>
-    <a href="/complaints.html" class="btn btn-outline justify-content-start w-100" style="border: none;">
-      <i class="fas fa-list-alt" style="width: 24px;"></i> My Complaints
-    </a>
-    <a href="/new-complaint.html" class="btn btn-primary justify-content-start w-100 mt-2">
-      <i class="fas fa-plus" style="width: 24px;"></i> New Complaint
-    </a>
-    
-    <hr class="my-2 border" style="width: 100%;" />
-    <span class="text-xs text-muted font-bold px-3 uppercase">Settings</span>
-    
-    <a href="/profile.html" class="btn btn-outline justify-content-start w-100" style="border: none;">
-      <i class="fas fa-user" style="width: 24px;"></i> Profile
-    </a>
-    <a href="/settings.html" class="btn btn-outline justify-content-start w-100" style="border: none;">
-      <i class="fas fa-cog" style="width: 24px;"></i> Settings
-    </a>
-  </div>
-  
-  <div class="sidebar-footer p-3 border-top">
-    <a href="/login.html" class="btn btn-outline justify-content-start w-100 text-danger" style="border: none;">
-      <i class="fas fa-sign-out-alt" style="width: 24px;"></i> Logout
+
+  <nav id="sidebar-nav-links" class="p-3 d-flex flex-column gap-1" style="flex: 1;"></nav>
+
+  <div class="p-3" style="border-top: 1px solid rgba(148, 163, 184, 0.16);">
+    <a href="login.html" id="sidebar-logout-btn" class="sidebar-link" style="color: #FCA5A5;">
+      <i class="fas fa-sign-out-alt" style="width: 20px;"></i>
+      <span>Sign Out</span>
     </a>
   </div>
 </aside>

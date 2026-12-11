@@ -47,3 +47,10 @@ These rules represent the strict architectural boundaries for the project. **Any
 32. **Never redesign previous work** without explicit user approval.
 33. **Maintain backward compatibility** with previous phases.
 34. **Commit to git** after every completed phase.
+
+## Git Workflow Rules
+35. **Never commit directly to main.** All work must be done on personal branches (`kunallp`, `khushi`, `vaishnavi`).
+36. **Test before pushing.** All code must be tested locally before pushing to the remote branch.
+37. **Update documentation after each completed task.** Keeping `docs/` accurate is mandatory.
+38. **Create pull requests or merge only after review.** Code must be reviewed before entering `main`.
+39. **No cross-team file modifications.** No one should modify another team member's files without prior discussion.

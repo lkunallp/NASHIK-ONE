@@ -1,30 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Department Dashboard - Nashik One</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap-grid.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Department Portal - Nashik One</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap-grid.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
   <div class="app-wrapper">
     <div id="sidebar-placeholder"></div>
     <main class="main-content main-content-with-sidebar">
       <div id="navbar-placeholder"></div>
+
       <div class="page-container fade-in">
-        <h2 class="mb-4">Department Dashboard</h2>
-        <div class="card bg-warning-light border-0 p-4 text-center">
-          <i class="fas fa-hard-hat fs-1 text-warning mb-3"></i>
-          <h4 class="text-warning">Work in Progress</h4>
-          <p class="text-muted">The department operator portal is being structured.</p>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+          <div>
+            <h2 class="m-0">Department Operations Dashboard</h2>
+            <p class="text-muted text-sm m-0">Assigned complaint queue, status workflow updates, and SLA resolution overview</p>
+          </div>
+          <div class="d-flex gap-2">
+            <select id="dept-filter-select" class="form-control" style="min-width:200px;"></select>
+            <select id="dept-status-select" class="form-control" style="min-width:150px;">
+              <option value="all">All Statuses</option>
+              <option value="pending">Pending</option>
+              <option value="in_progress">In Progress</option>
+              <option value="resolved">Resolved</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row g-4 mb-4" id="dept-kpis"></div>
+
+        <div class="card p-0 overflow-hidden mb-4">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Ticket ID</th>
+                  <th>Issue &amp; Ward</th>
+                  <th>Department</th>
+                  <th>Severity</th>
+                  <th>Status</th>
+                  <th>Workflow</th>
+                </tr>
+              </thead>
+              <tbody id="dept-queue-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4 class="mb-3">Department SLA Resolution Performance (%)</h4>
+          <canvas id="deptSlaChart" height="90"></canvas>
         </div>
       </div>
+
+      <div id="footer-placeholder"></div>
     </main>
   </div>
+
   <div id="toast-placeholder"></div>
-  <script src="/assets/js/api.js"></script>
-  <script src="/assets/js/app.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/mock-store.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/department.js"></script>
 </body>
 </html>

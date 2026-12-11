@@ -1,61 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard - Nashik One</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap-grid.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css">
-  <!-- Chart.js for charts -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Citizen Dashboard - Nashik One</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap-grid.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-  
   <div class="app-wrapper">
-    <!-- Sidebar Injected Here -->
     <div id="sidebar-placeholder"></div>
-    
     <main class="main-content main-content-with-sidebar">
-      <!-- Navbar Injected Here -->
       <div id="navbar-placeholder"></div>
-      
+
       <div class="page-container fade-in">
-        <h2 class="mb-4">Citizen Dashboard</h2>
-        
-        <!-- Stats Row -->
-        <div class="row g-4 mb-4" id="stats-container">
-          <div class="col-12">
-            <div id="loader-placeholder"></div>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+          <div>
+            <h2 class="m-0">Citizen Dashboard</h2>
+            <p class="text-muted text-sm m-0">Overview of your civic grievances, service requests, and Nashik updates</p>
+          </div>
+          <div class="d-flex gap-2">
+            <a href="services.html" class="btn btn-outline btn-sm"><i class="fas fa-compass"></i> City Services</a>
+            <a href="new-complaint.html" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> New Complaint</a>
           </div>
         </div>
-        
-        <!-- Charts Row -->
-        <div class="row g-4 mb-4">
-          <div class="col-md-8">
+
+        <div class="row g-4 mb-4" id="stats-container"></div>
+
+        <div class="row g-4">
+          <div class="col-lg-8">
             <div class="card h-100">
-              <h5 class="mb-3">Complaints Over Time</h5>
-              <canvas id="complaintsChart" height="100"></canvas>
+              <h4 class="mb-3">Complaints by Status</h4>
+              <canvas id="complaintsChart" height="120"></canvas>
             </div>
           </div>
-          <div class="col-md-4">
+          <div class="col-lg-4">
             <div class="card h-100">
-              <h5 class="mb-3">Recent Activity</h5>
-              <div id="recent-activity-list" class="d-flex flex-column gap-3">
-                <!-- Injected via JS -->
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="m-0">Recent Activity</h4>
+                <a href="complaints.html" class="text-xs text-primary font-bold">View All</a>
               </div>
+              <div id="recent-activity-list" class="d-flex flex-column gap-3"></div>
             </div>
           </div>
         </div>
-        
+        <div class="row g-4 mt-1">
+          <div class="col-12">
+            <div class="card">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="m-0">Recent Notifications</h4>
+                <a href="notifications.html" class="text-xs text-primary font-bold">Manage All</a>
+              </div>
+              <div id="recent-notifications-list" class="d-flex flex-column gap-2"></div>
+            </div>
+          </div>
+        </div>
       </div>
+
+      <div id="footer-placeholder"></div>
     </main>
   </div>
-  
-  <div id="toast-placeholder"></div>
 
-  <script src="/assets/js/api.js"></script>
-  <script src="/assets/js/app.js"></script>
-  <script src="/assets/js/dashboard.js"></script>
+  <div id="toast-placeholder"></div>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js?v=20261210"></script>
+  <script src="assets/js/mock-store.js"></script>
+  <script src="assets/js/app.js?v=20261210"></script>
+  <script src="assets/js/dashboard.js?v=20261210"></script>
 </body>
 </html>
